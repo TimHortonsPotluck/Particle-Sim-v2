@@ -9,7 +9,7 @@
 
 class Solver {
 public:
-	Solver(sf::Vector2u window_size, double grid_size);
+	Solver(sf::Vector2u window_size, double grid_size, size_t num_threads);
 
 	void addParticle(sf::Vector2<double> pos, double angle, double radius);
 	
@@ -17,8 +17,8 @@ public:
 
 	void setSimDT(double dt);
 
-	void setPartVel(size_t index, sf::Vector2<double> v);
-	const sf::Vector2<double>& getPartVel(size_t index);
+	void setParticleVel(size_t index, sf::Vector2<double> v);
+	const sf::Vector2<double>& getParticleVel(size_t index);
 	const std::vector<Particle>& getParticles() const;
 
 	const sf::Vector2u& getWindowSize() const;
@@ -32,9 +32,12 @@ public:
 	double getAvgClosestDist(int grid_cells) const;
 
 	void addGravity();
+	void addLJAcc_Range(size_t start, size_t end, size_t thread_id);
 	void addLJAcc();
 	void addLJWallRepellant();
 	void addLinearDamping();
+
+	void setNumThreads(size_t threads);
 
 	void updateObjects(double dt);
 
@@ -53,10 +56,17 @@ private:
 	double dt{ 0 };
 	int frame_count{ 0 };
 
+	size_t num_threads;
+	size_t chunk_size{ 1 };
+	std::vector<std::vector<sf::Vector2<double>>> thread_accu;
+	bool realloc_thread_sizes = true; // initially true
+	void updateThreadInfo();
+
+
 	sf::Vector2u window_size;
 	std::vector<Particle> particles;
 
-	const sf::Vector2<double> gravity{ 0, .1 };
+	const sf::Vector2<double> gravity{ 0, .01 };
 
 	double lj_r0{ 10 };
 	double lj_depth{ 1 };
@@ -67,11 +77,12 @@ private:
 	double lj_wall_friction{ 0 };
 
 	double lin_damp_friction{ 0 };
-	
 
 	double lj_r0_sq{ 10 * 10 };
 	double lj_depth_12{ 12 * 1 };
 	double lj_cutoff_sq{ 33 * 33 };
+
+	double k_factor{ 1 };
 
 	FixedGrid fg;
 	std::vector<std::vector<size_t>> verlet_list;

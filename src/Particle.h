@@ -9,6 +9,7 @@ public:
 	sf::Color color;
 
 	Particle(sf::Vector2<double> pos, double angle, double radius);
+	Particle(sf::Vector2<double> pos, double angle, double radius, double charge);
 
 	void update(double dt);
 
@@ -35,6 +36,8 @@ private:
 	double last_angle;
 	sf::Vector2<double> acc;
 	double ang_acc;
+
+	double charge;
 
     const std::size_t id;
 	std::size_t generateID();

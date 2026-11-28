@@ -1,7 +1,10 @@
 #include "Particle.h"
 #include "Print.h"
 
-Particle::Particle(sf::Vector2<double> pos, double angle, double radius) : pos{ pos }, angle{ angle }, last_pos{ pos }, last_angle{ angle }, acc{ sf::Vector2<double>(0, 0) }, ang_acc{ 0 }, radius{ radius }, color{ sf::Color::White }, id { generateID() } {}
+Particle::Particle(sf::Vector2<double> pos, double angle, double radius) : pos{ pos }, angle{ angle }, last_pos{ pos }, last_angle{ angle }, acc{ sf::Vector2<double>(0, 0) }, ang_acc{ 0 }, radius{ radius }, color{ sf::Color::White }, id{ generateID() }, charge{ 0 } {}
+
+Particle::Particle(sf::Vector2<double> pos, double angle, double radius, double charge) : pos{ pos }, angle{ angle }, last_pos{ pos }, last_angle{ angle }, acc{ sf::Vector2<double>(0, 0) }, ang_acc{ 0 }, radius{ radius }, color{ sf::Color::White }, id{ generateID() }, charge{ charge } {}
+
 
 void Particle::update(double dt) {
 	const sf::Vector2<double> next_pos = 2. * pos - last_pos + acc * dt * dt;
